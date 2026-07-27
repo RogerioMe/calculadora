@@ -1,0 +1,102 @@
+PLANO DE TESTES DE INTERFACE (UI/UX)
+ESTUDO DE CASO PRÁTICO: CALCULADORA DESKTOP (PYTHON / TKINTER)
+Artefato de Engenharia de Qualidade (QA) - Data: Julho de 2026
+
+===============================================================================
+VISÃO GERAL
+===============================================================================
+Este documento apresenta a especificação formal de cenários e casos de teste 
+funcionais e não funcionais focados na validação da interface gráfica (UI), 
+usabilidade (UX) e comportamento de entrada de uma calculadora desktop desenvolvida 
+com a biblioteca Tkinter em Python. Ele serve como evidência técnica de portfólio 
+para demonstração de competências em Garantia de Qualidade (QA).
+
+===============================================================================
+1. MAPEAMENTO E VALIDAÇÃO DE COMPONENTES (VISUAL & LAYOUT)
+===============================================================================
+
+CT-001: Validação da Grade de Botões e Alinhamento
+- Objetivo: Garantir a presença, rotulagem e disposição simétrica de todos os elementos visuais da interface.
+- Pré-condições: Aplicação aberta e visível na tela.
+- Passos de Execução:
+  1. Contar visualmente a quantidade de botões renderizados na interface.
+  2. Validar se a numeração de '0' a '9' e o ponto decimal '.' estão presentes.
+  3. Validar a presença dos operadores matemáticos: '/', '*', '-', '+', '√' e '%'.
+  4. Validar a presença das ações funcionais: 'C' (Clear) e '=' (Resultado).
+  5. Observar o alinhamento e dimensionamento do botão '='.
+- Resultado Esperado: Exatamente 19 botões mapeados e rotulados conforme a especificação do projeto. O botão '=' deve ocupar o espaço de 2 colunas, perfeitamente alinhado na base inferior direita.
+
+CT-002: Inicialização e Centralização da Janela
+- Objetivo: Confirmar o cálculo de geometria dinâmica para o correto posicionamento inicial da janela do software.
+- Pré-condições: Nenhuma.
+- Passos de Execução:
+  1. Fechar completamente o aplicativo se este estiver em execução.
+  2. Iniciar a aplicação novamente executando o arquivo principal (app.py).
+  3. Observar a posição inicial da janela renderizada em relação às bordas do monitor.
+- Resultado Esperado: A calculadora deve ser renderizada e aberta exatamente no centro geométrico da tela do usuário, independente da resolução do monitor físico utilizado.
+
+CT-003: Bloqueio de Redimensionamento do Layout
+- Objetivo: Garantir que o usuário não quebre as proporções visuais ou oculte elementos dinâmicos do layout.
+- Pré-condições: Aplicação inicializada na tela.
+- Passos de Execução:
+  1. Passar o cursor do mouse sobre os cantos e extremidades da borda da janela.
+  2. Tentar clicar e arrastar com o mouse para expandir ou reduzir o tamanho da aplicação.
+  3. Tentar clicar no botão nativo de "Maximizar" do sistema operacional no canto superior direito.
+- Resultado Esperado: O ponteiro do mouse não deve mudar para o ícone de redimensionamento e o botão nativo de maximizar deve estar visivelmente desabilitado. A janela deve ignorar qualquer tentativa de alteração de escala.
+
+===============================================================================
+2. COMPORTAMENTO DO CAMPO DE ENTRADA (INPUT FIELD)
+===============================================================================
+
+CT-004: Inserção de Dados via Cliques na UI
+- Objetivo: Validar a comunicação síncrona entre o evento de clique do botão físico na tela e o componente interno de texto.
+- Pré-condições: Campo de texto inicialmente limpo.
+- Passos de Execução:
+  1. Clicar sequencialmente no botão numérico '7'.
+  2. Clicar no botão do operador de adição '+'.
+  3. Clicar sequencialmente no botão numérico '2'.
+  4. Observar o preenchimento no display da calculadora.
+- Resultado Esperado: Os caracteres correspondentes devem aparecer imediatamente no visor principal, em tempo real e na ordem exata de entrada: "7+2".
+
+CT-005: Foco do Cursor e Seleção de Texto
+- Objetivo: Verificar se o componente de entrada preserva as interatividades nativas do sistema operacional para foco.
+- Pré-condições: O display deve possuir uma expressão inserida (ex: "12345").
+- Passos de Execução:
+  1. Clicar com o botão esquerdo do mouse diretamente no meio dos números exibidos no campo de texto.
+  2. Tentar arrastar o mouse pressionado para selecionar os caracteres digitados.
+- Resultado Esperado: O cursor intermitente (piscante) deve fixar posição no ponto exato clicado. A seleção em bloco de texto (marcação colorida padrão) deve funcionar normalmente.
+
+CT-006: Limpeza Visual (Reset de Estado)
+- Objetivo: Validar a remoção completa de estado numérico e a limpeza imediata da interface.
+- Pré-condições: Display preenchido com uma expressão longa (ex: "9*5+3-2/4").
+- Passos de Execução:
+  1. Clicar diretamente no botão de limpeza marcado pela letra 'C'.
+  2. Avaliar visualmente o estado do display de texto.
+- Resultado Esperado: O display de texto deve ser limpo de forma instantânea, retornando ao estado em branco (vazio), sem reter espaços ocultos ou artefatos gráficos residuais.
+
+===============================================================================
+3. TESTES DE INTERAÇÃO VIA TECLADO (HARDWARE INPUT)
+===============================================================================
+
+CT-007: Entrada de Caracteres Inválidos (Sanitização)
+- Objetivo: Avaliar o comportamento do componente diante de digitações diretas via hardware não previstas no escopo da calculadora.
+- Pré-condições: Campo de texto em foco.
+- Passos de Execução:
+  1. Utilizando o teclado físico do computador, tentar digitar caracteres alfabéticos (ex: "ABC").
+  2. Tentar digitar símbolos especiais não mapeados em botões (ex: "()", "#").
+  3. Caso a digitação apareça no visor, pressionar o botão '=' para forçar o cálculo da expressão inválida.
+- Resultado Esperado: O sistema idealmente deve bloquear a digitação direta física. Caso permita o input das letras, ao clicar em '=', deve disparar uma caixa de mensagem (messagebox.showerror) contendo o título "Erro" e a mensagem de tratamento de exceção sem travar ou fechar o software.
+
+CT-008: Teclas de Atalho - Execução de Cálculo (Enter)
+- Objetivo: Validar o mapeamento de atalhos e ergonomia do usuário através do teclado físico.
+- Pré-condições: Uma conta aritmética válida inserida no visor (ex: "5+5").
+- Passos de Execução:
+  1. Sem interagir com o botão '=' da tela, pressionar a tecla 'Enter' do teclado físico do computador.
+- Resultado Esperado: O sistema deve interpretar o evento da tecla 'Enter' de forma idêntica ao acionamento do botão '=', processando a expressão matemática imediatamente e atualizando o display para "10.0".
+
+CT-009: Teclas de Atalho - Correção Local (Backspace)
+- Objetivo: Garantir a capacidade de correção e exclusão pontual de caracteres em tempo de digitação.
+- Pré-condições: O visor deve conter a cadeia de caracteres "12345".
+- Passos de Execução:
+  1. Pressionar a tecla 'Backspace' (Apagar) no teclado físico do computador apenas uma vez.
+- Resultado Esperado: Apenas o último caractere inserido ('5') deve ser eliminado do visor, restando de forma íntegra a sequência numérica "1234".
