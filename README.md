@@ -16,7 +16,6 @@ O objetivo principal deste projeto foi aplicar conceitos práticos de **Garantia
 
 ## 🧪 Estratégia de Testes
 
-* **Testes Automatizados de Unidade (`unittest`):** Validação isolada do motor de processamento matemático, cobrindo casos normais e exceções de sintaxe.
 * **Testes Funcionais:** Cobertura de interação por cliques na interface e atalhos via teclado físico (`Enter` e `Backspace`).
 * **Testes Não Funcionais:** Avaliação da ergonomia da janela, sanitização de caracteres inválidos digitados no teclado e estabilidade da interface.
 
